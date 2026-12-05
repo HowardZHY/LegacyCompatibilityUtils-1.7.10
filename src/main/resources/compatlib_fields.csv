@@ -65,6 +65,8 @@ field_76267_y,field_151571_B
 field_76268_x,field_151570_A
 field_82717_g,field_151574_g
 field_111018_r,field_151593_r
+# net/minecraft/client/Minecraft$SwitchMovingObjectType
+field_151437_a,field_152390_a
 # net/minecraft/client/gui/GuiButton
 field_73741_f,field_146127_k
 field_73742_g,field_146124_l
@@ -145,6 +147,8 @@ field_72564_i,field_147300_g
 field_98183_l,field_147307_j
 # net/minecraft/entity/Entity
 field_70157_k,field_145783_c
+# net/minecraft/inventory/ContainerBeacon$BeaconSlot
+field_82876_a,this$0
 # net/minecraft/network/NetHandlerPlayServer
 field_72573_d,field_147367_d
 field_72574_e,field_147369_b

@@ -142,4 +142,14 @@ public abstract class MixinWorld implements IWorld, IBlockAccessBridge {
     public boolean isBlockSolidOnSide(int x, int y, int z, ForgeDirection side, boolean _default) {
         return this.isSideSolid(x, y, z, side, _default);
     }
+
+    /**
+     * @author HowardZHY
+     * @reason default
+     */
+    @SuppressWarnings("OverwriteModifiers")
+    @Overwrite
+    protected int getRenderDistanceChunks() {
+        return 8;
+    }
 }

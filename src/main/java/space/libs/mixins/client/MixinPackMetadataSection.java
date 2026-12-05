@@ -13,15 +13,12 @@ public abstract class MixinPackMetadataSection {
     @Shadow
     public abstract IChatComponent func_152805_a();
 
-    @ShadowSuperConstructor
-    public void Object() {}
-
     @ShadowConstructor
-    public void PackMetadataSection(IChatComponent p_i1034_1_, int p_i1034_2_) {}
+    public void PackMetadataSection(IChatComponent desc, int format) {}
 
     @NewConstructor
-    public void PackMetadataSection(String p_i1034_1_, int p_i1034_2_) {
-        this.PackMetadataSection(IChatComponent.Serializer.jsonToComponent(p_i1034_1_), p_i1034_2_); // Is this correct?
+    public void PackMetadataSection(String desc, int format) {
+        this.PackMetadataSection(new ChatComponentText(desc), format);
     }
 
     @MappedName("getPackDescription")

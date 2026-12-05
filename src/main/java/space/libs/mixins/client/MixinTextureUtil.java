@@ -17,13 +17,13 @@ public class MixinTextureUtil {
     private static int field_147956_f;
 
     @Shadow
-    private static void func_147954_b(boolean p_147954_0_, boolean p_147954_1_) {}
+    private static void func_147954_b(boolean flag, boolean mipmap) {}
 
     @Public
-    private static void func_147950_a(boolean b1, boolean b2) {
+    private static void func_147950_a(boolean flag, boolean mipmap) {
         field_147958_e = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER);
         field_147956_f = GL11.glGetTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER);
-        func_147954_b(b1, b2);
+        func_147954_b(flag, mipmap);
     }
 
 }

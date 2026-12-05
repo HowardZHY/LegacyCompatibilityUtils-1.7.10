@@ -11,10 +11,10 @@ import org.spongepowered.asm.mixin.Shadow;
 public abstract class MixinTileEntitySkullRenderer extends TileEntitySpecialRenderer {
 
     @Shadow
-    public abstract void func_152674_a(float p_152674_1_, float p_152674_2_, float p_152674_3_, int p_152674_4_, float p_152674_5_, int p_152674_6_, GameProfile p_152674_7_);
+    public abstract void func_152674_a(float f, float g, float h, int i, float j, int damage, GameProfile profile);
 
-    public void func_147530_a(float p_147530_1_, float p_147530_2_, float p_147530_3_, int p_147530_4_, float p_147530_5_, int damage, String name) {
-        this.func_152674_a(p_147530_1_, p_147530_2_, p_147530_3_, p_147530_4_, p_147530_5_, damage, new GameProfile(null, name));
+    public void func_147530_a(float f, float g, float h, int i, float j, int damage, String name) {
+        this.func_152674_a(f, g, h, i, j, damage, new GameProfile(null, name));
     }
 
 }

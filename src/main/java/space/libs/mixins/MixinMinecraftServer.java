@@ -5,6 +5,7 @@ import net.minecraft.server.management.ServerConfigurationManager;
 import net.minecraft.world.EnumDifficulty;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import space.libs.util.MappedName;
 
 @SuppressWarnings("unused")
 @Mixin(MinecraftServer.class)
@@ -19,17 +20,17 @@ public abstract class MixinMinecraftServer {
     @Shadow
     public void setDifficultyForAllWorlds(EnumDifficulty difficulty) {}
 
-    /** setConfigurationManager */
+    @MappedName("setConfigurationManager")
     public void func_71210_a(ServerConfigurationManager manager) {
         this.serverConfigManager = manager;
     }
 
-    /** setDifficultyForAllWorlds */
+    @MappedName("setDifficultyForAllWorlds")
     public void func_71226_c(int difficulty) {
         this.setDifficultyForAllWorlds(EnumDifficulty.getDifficultyEnum(difficulty));
     }
 
-    /** getDifficulty */
+    @MappedName("getDifficulty")
     public int func_71232_g() {
         return this.getDifficulty().getDifficultyId();
     }

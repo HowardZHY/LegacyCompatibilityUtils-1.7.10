@@ -6,13 +6,14 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import space.libs.util.MappedName;
 
 import java.io.File;
 
 @Mixin(GameSettings.class)
 public class MixinGameSettings {
 
-    /** serverTextures */
+    @MappedName("serverTextures")
     public boolean field_74356_s;
 
     @Inject(method = "<init>()V", at = @At("RETURN"))

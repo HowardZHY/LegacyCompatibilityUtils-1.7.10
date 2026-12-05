@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
+import space.libs.util.MappedName;
 import space.libs.util.cursedmixinextensions.annotations.NewConstructor;
 import space.libs.util.cursedmixinextensions.annotations.ShadowSuperConstructor;
 
@@ -45,9 +46,9 @@ public abstract class MixinThreadDownloadImageData extends SimpleTexture {
         this.imageBuffer = buffer;
     }
 
-    /** isTextureUploaded */
+    @MappedName("isTextureUploaded")
     public boolean func_110557_a() {
-        checkTextureUploaded();
+        this.checkTextureUploaded();
         return this.textureUploaded;
     }
 

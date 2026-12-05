@@ -8,18 +8,12 @@ import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.*;
 import space.libs.util.MappedName;
 
-import java.io.File;
-
 @Mixin(SaveHandler.class)
 public abstract class MixinSaveHandler {
 
     @Final
     @Shadow
     private static Logger logger;
-
-    @Final
-    @Shadow
-    private File playersDirectory;
 
     @Shadow
     public abstract NBTTagCompound readPlayerData(EntityPlayer player);

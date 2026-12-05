@@ -1,14 +1,17 @@
 package net.minecraft.util;
 
-@SuppressWarnings("unused")
-public class AABBLocalPool extends ThreadLocal<Object> {
+import space.libs.util.MappedName;
 
-    /** createNewDefaultPool */
+@SuppressWarnings("unused")
+public class AABBLocalPool extends ThreadLocal<AABBPool> {
+
+    @MappedName("createNewDefaultPool")
     public AABBPool func_72341_a() {
         return new AABBPool(300, 2000);
     }
 
-    public Object initialValue() {
-        return this.func_72341_a();
+    @Override
+    public AABBPool initialValue() {
+        return new AABBPool(300, 2000);
     }
 }

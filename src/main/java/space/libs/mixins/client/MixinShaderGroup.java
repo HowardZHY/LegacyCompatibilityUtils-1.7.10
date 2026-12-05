@@ -9,9 +9,8 @@ import net.minecraft.util.JsonUtils;
 import net.minecraft.util.ResourceLocation;
 import org.apache.commons.io.Charsets;
 import org.apache.commons.io.IOUtils;
-import org.spongepowered.asm.mixin.Final;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.*;
+import space.libs.util.MappedName;
 
 import java.io.InputStream;
 import java.util.*;
@@ -37,7 +36,7 @@ public abstract class MixinShaderGroup {
     @Shadow
     protected abstract void initTarget(JsonElement jsonElement);
 
-    /** initPass*/
+    @MappedName("initPass")
     public void func_148019_b(JsonElement jsonElement) throws JsonException {
         JsonObject pass = JsonUtils.getElementAsJsonObject(jsonElement, "pass");
         String name = JsonUtils.getJsonObjectStringFieldValue(pass, "name");
@@ -89,7 +88,7 @@ public abstract class MixinShaderGroup {
         }
     }
 
-    /** initFromLocation */
+    @MappedName("initFromLocation")
     public void func_148025_a(ResourceLocation resourceLocation) throws JsonException {
         JsonParser parser = new JsonParser();
         InputStream input = null;

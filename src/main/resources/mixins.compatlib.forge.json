@@ -17,6 +17,7 @@
     "MixinBonemealEvent",
     "MixinChunkProviderEventReplaceBiomeBlocks",
     "MixinEntityRegistry",
+    "MixinEvent",
     "MixinFMLCommonHandler",
     "MixinFMLControlledNamespacedRegistry",
     "MixinFMLMessageEntityAdjustMessage",
@@ -26,10 +27,12 @@
     "MixinFMLServerHandler",
     "MixinGameRegistry",
     "MixinLanguageRegistry",
+    "MixinNetworkDispatcher",
     "MixinNetworkRegistry",
     "MixinSimpleNetworkWrapper",
     "MixinTerrainGen",
     "MixinTickEventType",
+    "client.MixinFMLConfigGuiFactory",
     "interfaces.MixinIEntityAdditionalSpawnData",
     "interfaces.MixinIFMLSidedHandler"
   ]
