@@ -1,4 +1,4 @@
-package space.libs.mixins;
+package space.libs.mixins.management;
 
 import com.mojang.authlib.GameProfile;
 import cpw.mods.fml.common.FMLCommonHandler;

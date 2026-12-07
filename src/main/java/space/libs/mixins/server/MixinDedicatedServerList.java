@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import space.libs.mixins.MixinServerConfigurationManager;
+import space.libs.mixins.management.MixinServerConfigurationManager;
 import space.libs.util.MappedName;
 import space.libs.util.cursedmixinextensions.annotations.ShadowSuper;
 

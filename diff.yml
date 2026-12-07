@@ -453,7 +453,7 @@ net/minecraft/server/management/BanEntry:
   - error: field_73695_e:Ljava/lang/String; - Field was made final
   - error: field_73697_c:Ljava/lang/String; - Field was removed
   - error: field_151362_b:Lorg/apache/logging/log4j/Logger; - Field was removed
-    #TODO?
+    #DONE
 net/minecraft/entity/player/EntityPlayerMP:
   - error: field_71130_g:Ljava/util/List; - Field was lowered in visibility
   - error: field_71142_cm:I - Field was removed

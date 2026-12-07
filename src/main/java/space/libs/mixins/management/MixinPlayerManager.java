@@ -1,4 +1,4 @@
-package space.libs.mixins;
+package space.libs.mixins.management;
 
 import net.minecraft.server.management.PlayerManager;
 import net.minecraft.world.WorldServer;
