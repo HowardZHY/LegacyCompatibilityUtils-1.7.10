@@ -199,7 +199,7 @@ net/minecraft/nbt/NBTBase:
     #DONE
 cpw/mods/fml/common/registry/GameRegistry:
   - error: addAlias(Ljava/lang/String;Ljava/lang/String;Lcpw/mods/fml/common/registry/GameRegistry$Type;)V - Method was removed
-    #TODO
+    #DONE
 net/minecraft/client/gui/GuiScreenOnlineServers:
   - error: Class no longer exists
     #DONE
@@ -240,7 +240,7 @@ net/minecraft/client/multiplayer/ServerData:
   - error: field_82823_k:Z - Field was removed
   - error: field_78848_h:Z - Field was removed
   - error: field_78842_g:Z - Field was removed
-    #TODO
+    #DONE
 net/minecraft/util/Util$EnumOS:
   - error: MACOS:Lnet/minecraft/util/Util$EnumOS; - Field was removed
     #DONE
@@ -382,7 +382,7 @@ cpw/mods/fml/common/network/simpleimpl/SimpleChannelHandlerWrapper:
     #NOT PLANNED
 net/minecraft/util/Session:
   - error: <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V - Method was removed
-    #TODO?
+    #DONE
 net/minecraft/client/mco/Request$Post:
   - error: Class no longer exists
     #DONE
@@ -433,7 +433,7 @@ net/minecraftforge/fluids/Fluid:
   - error: registerLegacyName(Ljava/lang/String;Ljava/lang/String;)V - Method was removed
   - error: <clinit>()V - Method was removed
   - error: legacyNames:Ljava/util/Map; - Field was removed
-    #TODO
+    #DONE
 net/minecraft/server/management/BanEntry:
   - error: Class was made abstract
   - error: <init>(Ljava/lang/String;)V - Method was removed
@@ -492,11 +492,13 @@ net/minecraft/server/management/ServerConfigurationManager:
   - error: func_72357_a(Lnet/minecraft/world/WorldSettings$GameType;)V - Method was removed
   - error: func_72398_c()Ljava/lang/String; - Method was removed
   - error: a(Lnet/minecraft/network/NetworkManager;Lnet/minecraft/entity/player/EntityPlayerMP;Lnet/minecraft/network/NetHandlerPlayServer;)V - Method was removed
+    #INVALID METHOD?
   - error: func_72353_e(Ljava/lang/String;)Z - Method was removed
   - error: func_72376_i()Ljava/util/Set; - Method was removed
   - error: func_72390_e()Lnet/minecraft/server/management/BanList; - Method was removed
   - error: func_72386_b(Ljava/lang/String;)V - Method was removed
   - error: field_72402_d:I - Field was lowered in visibility
+    #DONE
 net/minecraft/client/mco/PendingInvite:
   - error: Class no longer exists
     #DONE
@@ -509,6 +511,7 @@ net/minecraft/client/mco/McoClientConfig:
 net/minecraft/entity/passive/EntityTameable:
   - error: func_70910_a(Ljava/lang/String;)V - Method was removed
   - error: func_70905_p()Ljava/lang/String; - Method was removed
+    #DONE
 net/minecraft/world/storage/ISaveFormat:
   - error: func_154333_a()Ljava/lang/String; - Method was made abstract
   - error: func_154334_a(Ljava/lang/String;)Z - Method was made abstract
@@ -524,14 +527,16 @@ net/minecraft/client/Minecraft:
   - error: func_110439_b(Ljava/io/File;)Ljava/nio/ByteBuffer; - Method was removed
   - error: func_71365_K()V - Method was removed
   - error: <init>(Lnet/minecraft/util/Session;IIZZLjava/io/File;Ljava/io/File;Ljava/io/File;Ljava/net/Proxy;Ljava/lang/String;)V - Method was removed
+    #INVALID
   - error: func_147105_a(Ljava/lang/String;)V - Method was removed
   - error: field_71414_F:Z - Field was removed
+    #DONE
 net/minecraft/client/renderer/IImageBuffer:
   - error: func_152634_a()V - Method was made abstract
     #DONE
 net/minecraftforge/common/BiomeDictionary$Type:
   - error: <init>(Ljava/lang/String;I)V - Method was removed
-    #NOT PLANNED
+    #NOT PLANNED - ENUM
 net/minecraft/client/resources/data/PackMetadataSection:
   - error: <init>(Ljava/lang/String;I)V - Method was removed
   - error: func_110461_a()Ljava/lang/String; - Method was removed
@@ -589,6 +594,7 @@ net/minecraft/client/entity/AbstractClientPlayer:
   - error: func_110301_a(Lnet/minecraft/util/ResourceLocation;Ljava/lang/String;Lnet/minecraft/util/ResourceLocation;Lnet/minecraft/client/renderer/IImageBuffer;)Lnet/minecraft/client/renderer/ThreadDownloadImageData; - Method was removed
   - error: field_110316_a:Lnet/minecraft/client/renderer/ThreadDownloadImageData; - Field was removed
   - error: field_110315_c:Lnet/minecraft/client/renderer/ThreadDownloadImageData; - Field was removed
+    #DONE
 net/minecraft/server/dedicated/DedicatedPlayerList:
   - error: func_72370_d(Ljava/lang/String;)Z - Method was removed
   - error: func_72379_i(Ljava/lang/String;)V - Method was removed
@@ -597,7 +603,7 @@ net/minecraft/server/dedicated/DedicatedPlayerList:
   - error: func_72359_h(Ljava/lang/String;)V - Method was removed
   - error: field_72422_f:Ljava/io/File; - Field was removed
   - error: field_72423_e:Ljava/io/File; - Field was removed
-    #TODO?
+    #DONE
 cpw/mods/fml/client/FMLConfigGuiFactory:
   - error: minecraft:Lnet/minecraft/client/Minecraft; - Field was removed
     #DONE

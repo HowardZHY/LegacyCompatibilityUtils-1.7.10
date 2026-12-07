@@ -39,9 +39,8 @@ public abstract class MixinMinecraft {
     @Shadow
     public GuiIngame ingameGUI;
 
-    @Final
     @Shadow
-    public File mcDataDir;
+    public @Final File mcDataDir;
 
     public boolean field_71414_F;
 

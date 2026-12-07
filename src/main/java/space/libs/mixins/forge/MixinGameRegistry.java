@@ -60,6 +60,9 @@ public class MixinGameRegistry implements IGameRegistry {
         }
     }
 
+    @Public // Unused?
+    private static void addAlias(String alias, String forName, GameRegistry.Type type) {}
+
     @Public
     private static void registerBlock(Block block) {
         registerBlock(block, ItemBlock.class);

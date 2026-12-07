@@ -22,6 +22,7 @@
     "client.MixinRenderBlocks",
     "client.MixinScaledResolution",
     "client.MixinServerData",
+    "client.MixinSession",
     "client.MixinShaderGroup",
     "client.MixinTextureManager",
     "client.MixinTextureUtil",
@@ -138,5 +139,8 @@
     "world.gen.MixinWorldGenLakes",
     "world.gen.MixinWorldGenMineable",
     "world.gen.MixinWorldGenTallGrass"
+  ],
+  "server": [
+    "server.MixinDedicatedServerList"
   ]
 }

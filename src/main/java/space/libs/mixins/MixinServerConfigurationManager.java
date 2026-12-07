@@ -18,6 +18,7 @@ import space.libs.CompatLib;
 import space.libs.fml.network.FMLNetworkHandler;
 import space.libs.util.MappedName;
 
+import java.io.File;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -41,7 +42,13 @@ public abstract class MixinServerConfigurationManager {
     private @Final UserListWhitelist whiteListedPlayers;
 
     @Shadow
+    private boolean whiteListEnforced;
+
+    @Shadow
     private WorldSettings.GameType gameType;
+
+    @Shadow
+    private boolean commandsAllowedForAll;
 
     /** func_152596_g */
     @Shadow
@@ -55,15 +62,15 @@ public abstract class MixinServerConfigurationManager {
     @Shadow
     public void addWhitelistedPlayer(GameProfile profile) {}
 
-    /** func_156202_a */
+    /** func_152602_a */
     @Shadow
     public abstract StatisticsFile getPlayerStatsFile(EntityPlayer player);
 
-    /** func_156205_a */
+    /** func_152605_a */
     @Shadow
     public void addOp(GameProfile profile) {}
 
-    /** func_156207_e */
+    /** func_152607_e */
     @Shadow
     public abstract boolean canJoin(GameProfile profile);
 
@@ -73,6 +80,9 @@ public abstract class MixinServerConfigurationManager {
 
     @MappedName("isPlayerOpped")
     public boolean func_72353_e(String name) {
+        if (this.commandsAllowedForAll) {
+            return true;
+        }
         GameProfile profile = this.getProfileFromName(name);
         if (profile != null) {
             return this.canSendCommands(profile);
@@ -112,8 +122,9 @@ public abstract class MixinServerConfigurationManager {
         EntityPlayerMP entityplayermp;
         Iterator<EntityPlayerMP> iterator = this.playerEntityList.iterator();
         do {
-            if (!iterator.hasNext())
+            if (!iterator.hasNext()) {
                 return null;
+            }
             entityplayermp = iterator.next();
         } while (!entityplayermp.getCommandSenderName().equalsIgnoreCase(name));
         return entityplayermp;
@@ -121,12 +132,11 @@ public abstract class MixinServerConfigurationManager {
 
     @MappedName("isAllowedToLogin")
     public boolean func_72370_d(String name) {
-        try {
-            return this.canJoin(this.getProfileFromName(name));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
+        if (!this.whiteListEnforced) {
+            return true;
         }
+        GameProfile profile = this.getProfileFromName(name);
+        return profile != null && this.canJoin(profile);
     }
 
     @MappedName("getOps")
@@ -140,6 +150,7 @@ public abstract class MixinServerConfigurationManager {
         return Arrays.stream(this.ops.getKeys()).collect(Collectors.toSet());
     }
 
+    @MappedName("removeFromWhitelist")
     public void func_72379_i(String name) {
         GameProfile profile = this.whiteListedPlayers.func_152706_a(name);
         if (profile != null) {
@@ -169,7 +180,7 @@ public abstract class MixinServerConfigurationManager {
     @MappedName("getBannedPlayers")
     public BanList func_72390_e() {
         try {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException("Server");
         } catch (Exception e) {
             CompatLib.LOGGER.error("Legacy BanList is unsupported.");
             e.printStackTrace();
@@ -188,22 +199,52 @@ public abstract class MixinServerConfigurationManager {
         return s.toString();
     }
 
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     public StatisticsFile func_148538_i(String name) {
-        return this.getPlayerStatsFile(this.func_72361_f(name));
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        EntityPlayerMP player = this.func_72361_f(name);
+        if (player != null) {
+            StatisticsFile stats = this.getPlayerStatsFile(player);
+            if (stats != null) {
+                return stats;
+            }
+        }
+        GameProfile profile = this.getProfileFromName(name);
+        if (profile != null) {
+            UUID uuid = profile.getId();
+            if (uuid != null) {
+                File dir = new File(this.mcServer.worldServerForDimension(0).getSaveHandler().getWorldDirectory(), "stats");
+                File statsFile = new File(dir, uuid + ".json");
+                if (!statsFile.exists()) {
+                    File legacy = new File(dir, name + ".json");
+                    if (legacy.exists() && legacy.isFile()) {
+                        CompatLib.LOGGER.warn("Renaming legacy stats file " + name + " to " + uuid);
+                        legacy.renameTo(statsFile);
+                    }
+                }
+                StatisticsFile stats = new StatisticsFile(this.mcServer, statsFile);
+                stats.func_150882_a();
+                return stats;
+            }
+        }
+        CompatLib.LOGGER.warn("Cannot get offline player stats: " + name);
+        return null;
     }
 
     public GameProfile getProfileFromName(String name) {
-        EntityPlayerMP player = this.func_72361_f(name);
-        if (player == null) {
-            CompatLib.LOGGER.error("[ServerConfigurationManager] Cannot get offline player by name: " + name);
+        if (name == null || name.isEmpty()) {
             return null;
-        } else {
-            GameProfile profile = player.getGameProfile();
-            if (profile == null) {
-                CompatLib.LOGGER.error("[ServerConfigurationManager] Cannot get offline player profile by name: " + name);
-            }
-            return profile;
         }
+        EntityPlayerMP player = this.func_72361_f(name);
+        if (player != null) {
+            GameProfile profile = player.getGameProfile();
+            if (profile != null) {
+                return profile;
+            }
+        }
+        return this.mcServer.getPlayerProfileCache().getGameProfileForUsername(name);
     }
 
     @SuppressWarnings("DataFlowIssue")
