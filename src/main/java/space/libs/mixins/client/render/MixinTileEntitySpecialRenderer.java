@@ -1,4 +1,4 @@
-package space.libs.mixins.client;
+package space.libs.mixins.client.render;
 
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;

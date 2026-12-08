@@ -1,4 +1,4 @@
-package space.libs.mixins.client;
+package space.libs.mixins.client.gui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ScaledResolution;
@@ -12,11 +12,10 @@ import space.libs.util.cursedmixinextensions.annotations.ShadowConstructor;
 public class MixinScaledResolution {
 
     @ShadowConstructor
-    public void ScaledResolution(Minecraft p_i1094_1_, int p_i1094_2_, int p_i1094_3_) {
-    }
+    public void ScaledResolution(Minecraft mc, int x, int y) {}
 
     @NewConstructor
-    public void ScaledResolution(GameSettings settings, int p_i1094_2_, int p_i1094_3_) {
-        ScaledResolution(Minecraft.getMinecraft(), p_i1094_2_, p_i1094_3_ );
+    public void ScaledResolution(GameSettings settings, int field_71443_c, int field_71440_d) {
+        ScaledResolution(Minecraft.getMinecraft(), field_71443_c, field_71440_d);
     }
 }

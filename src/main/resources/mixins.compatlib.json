@@ -12,23 +12,14 @@
     "client.MixinGameSettings",
     "client.MixinInventoryPlayerClient",
     "client.MixinKeyBinding",
-    "client.MixinMCGame",
     "client.MixinMinecraft",
     "client.MixinNetHandlerLoginClient",
     "client.MixinNetHandlerPlayClient",
-    "client.MixinOpenGlHelper",
     "client.MixinOptions",
     "client.MixinPackMetadataSection",
-    "client.MixinRenderBlocks",
-    "client.MixinScaledResolution",
     "client.MixinServerData",
     "client.MixinSession",
-    "client.MixinShaderGroup",
-    "client.MixinTextureManager",
-    "client.MixinTextureUtil",
-    "client.MixinThreadDownloadImageData",
-    "client.MixinTileEntitySkullRenderer",
-    "client.MixinTileEntitySpecialRenderer",
+    "client.MixinUserListClient",
     "client.MixinUtil",
     "client.block.MixinBlockClient",
     "client.block.MixinBlockFlowerClient",
@@ -43,7 +34,17 @@
     "client.gui.MixinGuiScreen",
     "client.gui.MixinGuiSelectWorld",
     "client.gui.MixinGuiYesNo",
-    "client.interfaces.MixinIImageBuffer"
+    "client.gui.MixinScaledResolution",
+    "client.interfaces.MixinIImageBuffer",
+    "client.mods.MixinMCGame",
+    "client.render.MixinOpenGlHelper",
+    "client.render.MixinRenderBlocks",
+    "client.render.MixinShaderGroup",
+    "client.render.MixinTextureManager",
+    "client.render.MixinTextureUtil",
+    "client.render.MixinThreadDownloadImageData",
+    "client.render.MixinTileEntitySkullRenderer",
+    "client.render.MixinTileEntitySpecialRenderer"
   ],
   "mixins": [
     "MixinCommandBase",
@@ -99,6 +100,7 @@
     "item.MixinItemLegacyFields",
     "item.MixinItemStack",
     "management.MixinBanEntry",
+    "management.MixinBanList",
     "management.MixinIPBanEntry",
     "management.MixinPlayerManager",
     "management.MixinServerConfigurationManager",
@@ -144,6 +146,7 @@
     "world.gen.MixinWorldGenTallGrass"
   ],
   "server": [
-    "server.MixinDedicatedServerList"
+    "server.MixinDedicatedServerList",
+    "server.MixinUserListServer"
   ]
 }

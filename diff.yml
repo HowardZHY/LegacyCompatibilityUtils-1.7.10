@@ -314,7 +314,7 @@ net/minecraft/server/management/BanList:
   - error: field_73714_c:Z - Field was removed
   - error: field_73713_b:Ljava/io/File; - Field was removed
   - error: field_151356_a:Lorg/apache/logging/log4j/Logger; - Field was removed
-    #TODO?
+    #DONE
 net/minecraft/client/mco/BackupList:
   - error: Class no longer exists
     #DONE

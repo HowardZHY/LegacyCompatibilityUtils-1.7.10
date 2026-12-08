@@ -1,4 +1,4 @@
-package space.libs.mixins.client;
+package space.libs.mixins.client.render;
 
 import com.google.gson.*;
 import net.minecraft.client.resources.IResource;

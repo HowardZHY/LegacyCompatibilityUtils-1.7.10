@@ -1,4 +1,4 @@
-package space.libs.mixins.client;
+package space.libs.mixins.client.mods;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;

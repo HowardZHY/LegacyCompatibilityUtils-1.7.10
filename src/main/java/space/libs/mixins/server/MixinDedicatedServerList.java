@@ -60,15 +60,15 @@ public abstract class MixinDedicatedServerList extends MixinServerConfigurationM
 
     @MappedName("removeFromWhitelist")
     @Override
-    public void func_72379_i(String paramString) {
-        super.func_72379_i(paramString);
+    public void func_72379_i(String name) {
+        super.func_72379_i(name);
         this.saveWhiteList();
     }
 
     @MappedName("addOp")
     @Override
-    public void func_72386_b(String paramString) {
-        super.func_72386_b(paramString);
+    public void func_72386_b(String name) {
+        super.func_72386_b(name);
         this.saveOpsList();
     }
 }

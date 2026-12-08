@@ -1,4 +1,4 @@
-package space.libs.mixins.client;
+package space.libs.mixins.client.render;
 
 import com.mojang.authlib.GameProfile;
 import net.minecraft.client.renderer.tileentity.TileEntitySkullRenderer;

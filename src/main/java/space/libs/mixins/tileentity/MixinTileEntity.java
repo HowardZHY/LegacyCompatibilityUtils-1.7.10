@@ -18,7 +18,7 @@ import java.util.Map;
 public abstract class MixinTileEntity {
 
     @Shadow
-    private static Map<String, Class<? extends TileEntity>> nameToClassMap;
+    public static Map<String, Class<? extends TileEntity>> nameToClassMap;
 
     @Inject(method = "getDescriptionPacket", at = @At("RETURN"), cancellable = true)
     public void getDescriptionPacket(CallbackInfoReturnable<net.minecraft.network.Packet> cir) {
