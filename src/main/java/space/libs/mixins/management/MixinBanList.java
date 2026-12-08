@@ -73,12 +73,15 @@ public abstract class MixinBanList extends UserList implements IUserList {
         }
     }
 
-    @MappedName("isBanned")
+    @MappedName("isBanned") @SuppressWarnings("ConstantValue")
     public boolean func_73704_a(String name) {
         if (!this.func_73710_b()) {
             return false;
         }
         this.func_73705_d();
+        if ((Object) this instanceof UserListBans) {
+            return ((UserListBans) (Object) this).isUsernameBanned(name) != null;
+        }
         return this.hasEntry(name);
     }
 
@@ -144,9 +147,16 @@ public abstract class MixinBanList extends UserList implements IUserList {
         this.setLanServer(active);
     }
 
-    @MappedName("remove")
+    @MappedName("remove") @SuppressWarnings("ConstantValue")
     public void func_73709_b(String name) {
-        this.removeEntry(name);
+        if ((Object) this instanceof UserListBans) {
+            GameProfile profile = ((UserListBans) (Object) this).isUsernameBanned(name);
+            if (profile != null) {
+                this.removeEntry(profile);
+            }
+        } else {
+            this.removeEntry(name);
+        }
     }
 
     @MappedName("isListActive")

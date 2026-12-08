@@ -6,7 +6,7 @@ cpw/mods/fml/common/registry/GameData:
   - error: injectWorldIDMap(Ljava/util/Map;ZZ)Ljava/util/List; - Method was removed
   - error: buildItemDataList()Ljava/util/Map; - Method was removed
   - error: injectWorldIDMap(Ljava/util/Map;Ljava/util/Set;Ljava/util/Map;Ljava/util/Map;ZZ)Ljava/util/List; - Method was removed
-    #CANNOT BE DONE WITH MIXIN
+    #DONE
 cpw/mods/fml/common/network/simpleimpl/SimpleNetworkWrapper:
   - error: addServerHandlerAfter(Lcpw/mods/fml/common/network/FMLEmbeddedChannel;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Class;)V - Method was removed
   - error: getHandlerWrapper(Ljava/lang/Class;Lcpw/mods/fml/relauncher/Side;Ljava/lang/Class;)Lcpw/mods/fml/common/network/simpleimpl/SimpleChannelHandlerWrapper; - Method was removed
@@ -34,7 +34,7 @@ net/minecraft/server/management/PlayerManager:
 cpw/mods/fml/common/registry/GameRegistry$Type:
   - error: Class was made abstract
   - error: getRegistry()Lcpw/mods/fml/common/registry/FMLControlledNamespacedRegistry; - Method was made abstract
-    #INVALID?
+    #INVALID - ENUM
 net/minecraft/client/gui/mco/GuiScreenMcoWorldTemplate$SelectionList:
   - error: Class no longer exists
     #DONE
@@ -280,7 +280,7 @@ net/minecraft/client/renderer/tileentity/TileEntitySkullRenderer:
     #DONE
 net/minecraft/inventory/ContainerBeacon$BeaconSlot:
   - error: field_82876_a:Lnet/minecraft/inventory/ContainerBeacon; - Field was removed
-    #INALID WITH REMAP
+    #INVALID WITH REMAP
 net/minecraft/client/gui/GuiScreenOnlineServersSubscreen:
   - error: Class no longer exists
     #DONE

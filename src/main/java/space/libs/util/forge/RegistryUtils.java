@@ -2,10 +2,13 @@ package space.libs.util.forge;
 
 import com.google.common.collect.*;
 import cpw.mods.fml.common.registry.GameData;
+import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.util.RegistryNamespaced;
 import space.libs.CompatLib;
+import space.libs.fml.ExistingAliasException;
+import space.libs.interfaces.IFMLControlledNamespacedRegistry;
 
 import java.lang.reflect.*;
 import java.util.*;
@@ -110,6 +113,25 @@ public abstract class RegistryUtils {
             return (id < 165 || id == 174 || id == 175);
         }
         return false;
+    }
+
+    /** 1.7.2 GameData */
+    @SuppressWarnings("unused")
+    public static Map<String, Integer> buildItemDataList() {
+        return GameData.buildItemDataList().idMap;
+    }
+
+    @SuppressWarnings("unused")
+    public static List<String> injectWorldIDMap(Map<String, Integer> dataList, boolean injectFrozenData, boolean isLocalWorld) {
+        return injectWorldIDMap(dataList, new HashSet<>(), new HashMap<>(), new HashMap<>(), injectFrozenData, isLocalWorld);
+    }
+
+    public static List<String> injectWorldIDMap(Map<String, Integer> dataList, Set<Integer> blockedIds, Map<String, String> blockAliases, Map<String, String> itemAliases, boolean injectFrozenData, boolean isLocalWorld) {
+        return GameData.injectWorldIDMap(dataList, blockedIds, blockAliases, itemAliases, new HashSet<>(), new HashSet<>(), injectFrozenData, isLocalWorld);
+    }
+
+    public static void registerPersistentAlias(String fromName, String toName, GameRegistry.Type type) throws ExistingAliasException {
+        ((IFMLControlledNamespacedRegistry) type.getRegistry()).addPersistentAlias(fromName, toName);
     }
 
     static {

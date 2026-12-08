@@ -32,6 +32,7 @@ CL: cpw/mods/fml/common/network/PacketDispatcher space/libs/fml/network/PacketDi
 CL: cpw/mods/fml/common/network/Player space/libs/fml/network/Player
 CL: cpw/mods/fml/common/registry/BlockProxy space/libs/fml/BlockProxy
 CL: cpw/mods/fml/common/registry/BlockTracker space/libs/fml/BlockTracker
+CL: cpw/mods/fml/common/registry/ExistingAliasException space/libs/fml/ExistingAliasException
 CL: cpw/mods/fml/common/registry/ItemData space/libs/fml/ItemData
 CL: cpw/mods/fml/common/registry/ItemProxy space/libs/fml/ItemProxy
 CL: cpw/mods/fml/common/registry/TickRegistry space/libs/fml/TickRegistry

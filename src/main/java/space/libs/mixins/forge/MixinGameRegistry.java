@@ -60,8 +60,10 @@ public class MixinGameRegistry implements IGameRegistry {
         }
     }
 
-    @Public // Unused?
-    private static void addAlias(String alias, String forName, GameRegistry.Type type) {}
+    @Public
+    private static void addAlias(String fromName, String toName, GameRegistry.Type type) throws ExistingAliasException {
+        RegistryUtils.registerPersistentAlias(fromName, toName, type);
+    }
 
     @Public
     private static void registerBlock(Block block) {

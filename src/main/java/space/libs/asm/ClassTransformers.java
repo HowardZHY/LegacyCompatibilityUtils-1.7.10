@@ -13,17 +13,15 @@ public class ClassTransformers implements IClassTransformer {
             return bytes;
         }
         if (name.startsWith("cp")) {
-            if (name.equals("cpw.mods.fml.common.FMLModContainer")) {
-                return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, FMLModContainerVisitor.class, 0);
-            } else {
-                if (name.equals("cpw.mods.fml.common.ModContainerFactory")) {
-                    return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES,
-                        ModContainerFactoryVisitor.class, 0);
-                } else {
-                    if (name.equals("cpw.mods.fml.common.eventhandler.Event")) {
-                        return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, FMLEventClassVisitor.class, 0);
-                    }
-                }
+            switch (name) {
+                case "cpw.mods.fml.common.FMLModContainer":
+                    return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, FMLModContainerVisitor.class, 0);
+                case "cpw.mods.fml.common.ModContainerFactory":
+                    return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES, ModContainerFactoryVisitor.class, 0);
+                case "cpw.mods.fml.common.eventhandler.Event":
+                    return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, FMLEventClassVisitor.class, 0);
+                case "cpw.mods.fml.common.registry.GameData":
+                    return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, GameDataVisitor.class, 0);
             }
         } else {
             if (name.startsWith("R") && "Reika.DragonAPI.Instantiable.Data.Maps.MultiMap".equals(name)) {
