@@ -104,6 +104,7 @@
     "management.MixinIPBanEntry",
     "management.MixinPlayerManager",
     "management.MixinServerConfigurationManager",
+    "management.MixinUserListBans",
     "management.MixinUserListBansEntry",
     "nbt.MixinCompressedStreamTools",
     "nbt.MixinNBTBase",

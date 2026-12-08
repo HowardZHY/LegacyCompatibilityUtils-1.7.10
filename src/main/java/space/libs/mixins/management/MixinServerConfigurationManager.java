@@ -33,15 +33,6 @@ public abstract class MixinServerConfigurationManager {
     public @Final List<EntityPlayerMP> playerEntityList;
 
     @Shadow
-    private @Final BanList bannedIPs;
-
-    @Shadow
-    private @Final UserListOps ops;
-
-    @Shadow
-    private @Final UserListWhitelist whiteListedPlayers;
-
-    @Shadow
     private boolean whiteListEnforced;
 
     @Shadow
@@ -58,6 +49,10 @@ public abstract class MixinServerConfigurationManager {
     @Shadow
     public void removePlayerFromWhitelist(GameProfile profile) {}
 
+    /** func_152599_k */
+    @Shadow
+    public abstract UserListWhitelist getWhitelistedPlayers();
+
     /** func_152601_d */
     @Shadow
     public void addWhitelistedPlayer(GameProfile profile) {}
@@ -66,6 +61,10 @@ public abstract class MixinServerConfigurationManager {
     @Shadow
     public abstract StatisticsFile getPlayerStatsFile(EntityPlayer player);
 
+    /** func_152603_m */
+    @Shadow
+    public abstract UserListOps getOppedPlayers();
+
     /** func_152605_a */
     @Shadow
     public void addOp(GameProfile profile) {}
@@ -73,6 +72,10 @@ public abstract class MixinServerConfigurationManager {
     /** func_152607_e */
     @Shadow
     public abstract boolean canJoin(GameProfile profile);
+
+    /** func_152608_h */
+    @Shadow
+    public abstract UserListBans getBannedPlayers();
 
     /** func_152610_b */
     @Shadow
@@ -111,7 +114,7 @@ public abstract class MixinServerConfigurationManager {
 
     @MappedName("removeOP")
     public void func_72360_c(String name) {
-        GameProfile profile = this.ops.getGameProfileFromName(name);
+        GameProfile profile = this.getOppedPlayers().getGameProfileFromName(name);
         if (profile != null) {
             this.removeOp(profile);
         }
@@ -147,12 +150,12 @@ public abstract class MixinServerConfigurationManager {
             CompatLib.LOGGER.warn("Getting Legacy OPList.");
             e.printStackTrace();
         }
-        return Arrays.stream(this.ops.getKeys()).collect(Collectors.toSet());
+        return Arrays.stream(this.getOppedPlayers().getKeys()).collect(Collectors.toSet());
     }
 
     @MappedName("removeFromWhitelist")
     public void func_72379_i(String name) {
-        GameProfile profile = this.whiteListedPlayers.func_152706_a(name);
+        GameProfile profile = this.getWhitelistedPlayers().func_152706_a(name);
         if (profile != null) {
             this.removePlayerFromWhitelist(profile);
         }
@@ -174,18 +177,12 @@ public abstract class MixinServerConfigurationManager {
             CompatLib.LOGGER.warn("Getting Legacy WhiteList.");
             e.printStackTrace();
         }
-        return Arrays.stream(this.whiteListedPlayers.getKeys()).collect(Collectors.toSet());
+        return Arrays.stream(this.getWhitelistedPlayers().getKeys()).collect(Collectors.toSet());
     }
 
-    @MappedName("getBannedPlayers")
+    @MappedName("getBannedPlayers") @SuppressWarnings("DataFlowIssue")
     public BanList func_72390_e() {
-        try {
-            throw new UnsupportedOperationException("Server");
-        } catch (Exception e) {
-            CompatLib.LOGGER.error("Legacy BanList is unsupported.");
-            e.printStackTrace();
-        }
-        return this.bannedIPs;
+        return (BanList) (Object) this.getBannedPlayers();
     }
 
     @MappedName("getPlayerListAsString")

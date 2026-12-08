@@ -4,7 +4,10 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.server.MinecraftServer;
 import space.libs.core.ICoreUtils;
 
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Pattern;
+
+import static java.util.UUID.nameUUIDFromBytes;
 
 public abstract class PlayerUtils implements ICoreUtils {
 
@@ -26,6 +29,6 @@ public abstract class PlayerUtils implements ICoreUtils {
                 return profile;
             }
         }
-        return new GameProfile(null, name);
+        return new GameProfile(nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8)), name);
     }
 }

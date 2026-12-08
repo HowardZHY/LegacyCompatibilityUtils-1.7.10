@@ -1,5 +1,7 @@
 package space.libs.mixins.management;
 
+import com.google.common.net.InetAddresses;
+import com.mojang.authlib.GameProfile;
 import net.minecraft.server.management.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -8,9 +10,11 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import space.libs.CompatLib;
 import space.libs.interfaces.IBanEntry;
 import space.libs.interfaces.IUserList;
 import space.libs.util.MappedName;
+import space.libs.util.PlayerUtils;
 import space.libs.util.cursedmixinextensions.annotations.Public;
 
 import java.io.*;
@@ -45,60 +49,14 @@ public abstract class MixinBanList extends UserList implements IUserList {
         this.field_73715_a = new LowerStringMap();
     }
 
-    @MappedName("isListActive")
-    public boolean func_73710_b() {
-        return this.isLanServer();
-    }
-
-    @MappedName("setListActive")
-    public void func_73708_a(boolean active) {
-        this.field_73714_c = active;
-        this.setLanServer(active);
-    }
-
-    @MappedName("getBannedList") @SuppressWarnings("unchecked")
-    public Map<String, BanEntry> func_73712_c() {
-        this.func_73705_d();
-        return this.field_73715_a;
-    }
-
-    @MappedName("isBanned")
-    public boolean func_73704_a(String name) {
-        if (!this.func_73710_b()) {
-            return false;
-        }
-        this.func_73705_d();
-        return this.hasEntry(name);
-    }
-
-    @MappedName("put")
-    public void func_73706_a(BanEntry entry) {
-        this.addEntry(entry);
-    }
-
-    @MappedName("remove")
-    public void func_73709_b(String name) {
-        this.removeEntry(name);
-    }
-
-    @MappedName("removeExpiredBans")
-    public void func_73705_d() {
-        this.removeExpired();
-    }
-
-    @MappedName("saveToFileWithHeader")
-    public void func_73711_f() {
-        this.func_73703_b(true);
-    }
-
     @MappedName("saveToFile")
     public void func_73703_b(boolean header) {
         this.func_73705_d();
-        if (this.field_73713_b.getName().endsWith(".json")) {
-            this.writeChanges();
-            return;
-        }
         try {
+            if (this.field_73713_b.getName().endsWith(".json")) {
+                this.writeChanges();
+                return;
+            }
             PrintWriter writer = new PrintWriter(new FileWriter(this.field_73713_b, false));
             if (header) {
                 writer.println("# Updated " + (new SimpleDateFormat()).format(new Date()) + " by Minecraft " + "1.7.10");
@@ -111,7 +69,41 @@ public abstract class MixinBanList extends UserList implements IUserList {
             }
             writer.close();
         } catch (IOException e) {
-            logger.error("Could not save ban list", e);
+            field_151356_a.error("Could not save ban list", e);
+        }
+    }
+
+    @MappedName("isBanned")
+    public boolean func_73704_a(String name) {
+        if (!this.func_73710_b()) {
+            return false;
+        }
+        this.func_73705_d();
+        return this.hasEntry(name);
+    }
+
+    @MappedName("removeExpiredBans")
+    public void func_73705_d() {
+        this.removeExpired();
+    }
+
+    @MappedName("put") @SuppressWarnings("UnstableApiUsage")
+    public void func_73706_a(BanEntry entry) {
+        if (entry instanceof UserListBansEntry || entry instanceof IPBanEntry) {
+            this.addEntry(entry);
+        } else {
+            Object value = entry.getValue();
+            if (value instanceof GameProfile) {
+                this.addEntry(new UserListBansEntry((GameProfile) value, entry.banStartDate, entry.bannedBy, entry.banEndDate, entry.reason));
+            } else {
+                String s = value.toString();
+                if (InetAddresses.isInetAddress(s)) {
+                    this.addEntry(new IPBanEntry(s, entry.banStartDate, entry.bannedBy, entry.banEndDate, entry.reason));
+                } else {
+                    CompatLib.LOGGER.warn("Shouldn't go here - custom BanEntry impl?");
+                    this.addEntry(new UserListBansEntry(PlayerUtils.GetOrCreateGameProfile(s), entry.banStartDate, entry.bannedBy, entry.banEndDate, entry.reason));
+                }
+            }
         }
     }
 
@@ -119,7 +111,10 @@ public abstract class MixinBanList extends UserList implements IUserList {
     public void func_73707_e() {
         try {
             BufferedReader bufferedReader;
-            if (!this.field_73713_b.isFile() || this.field_73713_b.getName().endsWith(".json")) {
+            if (!this.field_73713_b.isFile()) {
+                return;
+            }
+            if (this.field_73713_b.getName().endsWith(".json")) {
                 ((IUserList) this).readSavedFile();
                 return;
             }
@@ -142,4 +137,32 @@ public abstract class MixinBanList extends UserList implements IUserList {
             field_151356_a.error("Could not load ban list", e);
         }
     }
+
+    @MappedName("setListActive")
+    public void func_73708_a(boolean active) {
+        this.field_73714_c = active;
+        this.setLanServer(active);
+    }
+
+    @MappedName("remove")
+    public void func_73709_b(String name) {
+        this.removeEntry(name);
+    }
+
+    @MappedName("isListActive")
+    public boolean func_73710_b() {
+        return this.isLanServer();
+    }
+
+    @MappedName("saveToFileWithHeader")
+    public void func_73711_f() {
+        this.func_73703_b(true);
+    }
+
+    @MappedName("getBannedList") @SuppressWarnings("unchecked")
+    public Map<String, BanEntry> func_73712_c() {
+        this.func_73705_d();
+        return this.field_73715_a;
+    }
+
 }
