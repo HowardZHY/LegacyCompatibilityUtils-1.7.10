@@ -18,12 +18,16 @@ public class ClassTransformers implements IClassTransformer {
             } else {
                 if (name.equals("cpw.mods.fml.common.ModContainerFactory")) {
                     return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES,
-                        ModContainerFactoryVisitor.class, ClassReader.EXPAND_FRAMES);
+                        ModContainerFactoryVisitor.class, 0);
+                } else {
+                    if (name.equals("cpw.mods.fml.common.eventhandler.Event")) {
+                        return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, FMLEventClassVisitor.class, 0);
+                    }
                 }
             }
         } else {
             if (name.startsWith("R") && "Reika.DragonAPI.Instantiable.Data.Maps.MultiMap".equals(name)) {
-                return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES, DragonAPIVisitor.class, ClassReader.EXPAND_FRAMES);
+                return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES, DragonAPIVisitor.class, 0);
             }
         }
         if (ClassNameList.ShouldNotTransform(name)) {

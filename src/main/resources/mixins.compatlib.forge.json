@@ -17,7 +17,6 @@
     "MixinBonemealEvent",
     "MixinChunkProviderEventReplaceBiomeBlocks",
     "MixinEntityRegistry",
-    "MixinEvent",
     "MixinFluid",
     "MixinFMLCommonHandler",
     "MixinFMLControlledNamespacedRegistry",
