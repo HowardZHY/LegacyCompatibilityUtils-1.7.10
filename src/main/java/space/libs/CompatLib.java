@@ -50,4 +50,12 @@ public class CompatLib {
         //unused atm
     }
 
+    public static void throwTrace(String msg) {
+        try {
+            throw new UnsupportedOperationException();
+        } catch (Throwable t) {
+            LOGGER.error(msg);
+            t.printStackTrace();
+        }
+    }
 }

@@ -1,13 +1,16 @@
 package space.libs.util;
 
 import com.mojang.authlib.GameProfile;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.management.ServerConfigurationManager;
+import space.libs.CompatLib;
 import space.libs.core.ICoreUtils;
+import space.libs.interfaces.IServerConfigurationManager;
 
-import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 import java.util.regex.Pattern;
-
-import static java.util.UUID.nameUUIDFromBytes;
 
 public abstract class PlayerUtils implements ICoreUtils {
 
@@ -15,20 +18,48 @@ public abstract class PlayerUtils implements ICoreUtils {
 
     public static GameProfile GetOrCreateGameProfile(String name) {
         if (name == null || name.isEmpty()) {
-            try {
-                throw new IllegalArgumentException("[CompatLib] Null or empty name while creating GameProfile for legacy ");
-            } catch (Throwable t) {
-                t.printStackTrace();
-            }
+            CompatLib.throwTrace("Null or empty name while creating GameProfile for legacy");
             name = "null";
         }
+        GameProfile profile = GetGameProfileServer(name);
+        if (profile != null) {
+            return profile;
+        }
+        return new GameProfile(GetOfflineUUID(name), name);
+    }
+
+    public static GameProfile GetGameProfileServer(String name) {
         MinecraftServer server = MinecraftServer.getServer();
         if (server != null) {
-            GameProfile profile = server.getPlayerProfileCache().getGameProfileForUsername(name);
-            if (profile != null) {
-                return profile;
+            EntityPlayerMP player = GetPlayerByUsername(server.getConfigurationManager(), name);
+            if (player != null) {
+                return player.getGameProfile();
+            }
+            return server.getPlayerProfileCache().getGameProfileForUsername(name);
+        }
+        return null;
+    }
+
+    public static UUID GetOfflineUUID(String name) {
+        return EntityPlayer.getUUID(new GameProfile(null, name));
+    }
+
+    public static boolean IsUUID(String name) {
+        if (name.length() == 36) {
+            try {
+                UUID uuid = java.util.UUID.fromString(name);
+                return uuid.toString().equalsIgnoreCase(name);
+            } catch (IllegalArgumentException ignored) {}
+        }
+        return false;
+    }
+
+    public static EntityPlayerMP GetPlayerByUsername(ServerConfigurationManager manager, String name) {
+        for (EntityPlayerMP player : ((IServerConfigurationManager) manager).getEntityPlayerMPList()) {
+            if (player.getCommandSenderName().equals(name)) {
+                return player;
             }
         }
-        return new GameProfile(nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8)), name);
+        return null;
     }
 }

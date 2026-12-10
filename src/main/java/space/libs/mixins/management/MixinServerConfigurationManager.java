@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import space.libs.CompatLib;
 import space.libs.fml.network.FMLNetworkHandler;
+import space.libs.interfaces.IServerConfigurationManager;
 import space.libs.util.MappedName;
 
 import java.io.File;
@@ -24,7 +25,7 @@ import java.util.stream.Collectors;
 
 @SuppressWarnings("unused")
 @Mixin(ServerConfigurationManager.class)
-public abstract class MixinServerConfigurationManager {
+public abstract class MixinServerConfigurationManager implements IServerConfigurationManager {
 
     @Shadow
     private @Final MinecraftServer mcServer;
@@ -144,12 +145,7 @@ public abstract class MixinServerConfigurationManager {
 
     @MappedName("getOps")
     public Set<String> func_72376_i() {
-        try {
-            throw new UnsupportedOperationException("Server");
-        } catch (Exception e) {
-            CompatLib.LOGGER.warn("Getting Legacy OPList.");
-            e.printStackTrace();
-        }
+        CompatLib.throwTrace("Server getting legacy OPList");
         return Arrays.stream(this.getOppedPlayers().getKeys()).collect(Collectors.toSet());
     }
 
@@ -171,12 +167,7 @@ public abstract class MixinServerConfigurationManager {
 
     @MappedName("getWhiteListedPlayers")
     public Set<String> func_72388_h() {
-        try {
-            throw new UnsupportedOperationException("Server");
-        } catch (Exception e) {
-            CompatLib.LOGGER.warn("Getting Legacy WhiteList.");
-            e.printStackTrace();
-        }
+        CompatLib.throwTrace("Server getting legacy WhiteList");
         return Arrays.stream(this.getWhitelistedPlayers().getKeys()).collect(Collectors.toSet());
     }
 
@@ -242,6 +233,11 @@ public abstract class MixinServerConfigurationManager {
             }
         }
         return this.mcServer.getPlayerProfileCache().getGameProfileForUsername(name);
+    }
+
+    @Override
+    public List<EntityPlayerMP> getEntityPlayerMPList() {
+        return Collections.unmodifiableList(this.playerEntityList);
     }
 
     @SuppressWarnings("DataFlowIssue")
