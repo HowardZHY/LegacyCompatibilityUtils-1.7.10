@@ -149,7 +149,7 @@ public abstract class MixinWorld implements IWorld, IBlockAccessBridge {
      */
     @SuppressWarnings("OverwriteModifiers")
     @Overwrite
-    protected int getRenderDistanceChunks() {
+    public int getRenderDistanceChunks() {
         return 8;
     }
 }
