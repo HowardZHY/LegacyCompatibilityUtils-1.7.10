@@ -9,6 +9,7 @@ import space.libs.CompatLib;
 import space.libs.core.ICoreUtils;
 import space.libs.interfaces.IServerConfigurationManager;
 
+import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -61,5 +62,21 @@ public abstract class PlayerUtils implements ICoreUtils {
             }
         }
         return null;
+    }
+
+    @SuppressWarnings("unused")
+    public static UUID GamProfileUUID(String id, String name) {
+        if (id != null && !id.isEmpty()) {
+            String s = id.trim();
+            try {
+                if (s.length() == 32) {
+                    s = s.substring(0, 8) + "-" + s.substring(8, 12) + "-" + s.substring(12, 16) + "-" + s.substring(16, 20) + "-" + s.substring(20);
+                }
+                if (s.length() == 36) {
+                    return java.util.UUID.fromString(s);
+                }
+            } catch (IllegalArgumentException ignored) {}
+        }
+        return java.util.UUID.nameUUIDFromBytes(("OfflinePlayer:" + name).getBytes(StandardCharsets.UTF_8));
     }
 }

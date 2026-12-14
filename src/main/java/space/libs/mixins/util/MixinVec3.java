@@ -9,7 +9,7 @@ import space.libs.util.cursedmixinextensions.annotations.ShadowConstructor;
 
 @SuppressWarnings("all")
 @Mixin(Vec3.class)
-public class MixinVec3 {
+public abstract class MixinVec3 {
 
     @Public
     private static Vec3Pool field_82592_a = new Vec3Pool(-1, -1);

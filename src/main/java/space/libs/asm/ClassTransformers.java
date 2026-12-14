@@ -12,6 +12,9 @@ public class ClassTransformers implements IClassTransformer {
         if (name == null || bytes == null) {
             return bytes;
         }
+        if ("com.mojang.authlib.GameProfile".equals(name)) {
+            return TransformerUtils.transformSafe(bytes, ClassWriter.COMPUTE_MAXS, GameProfileVisitor.class, 0);
+        }
         if (name.startsWith("cp")) {
             switch (name) {
                 case "cpw.mods.fml.common.FMLModContainer":

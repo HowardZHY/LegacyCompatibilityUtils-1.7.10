@@ -15,7 +15,9 @@ public interface IBlockAccessBridge {
         return Block.getIdFromBlock(getBlock(x, y, z));
     }
 
-    Vec3Pool func_82732_R();
+    default Vec3Pool func_82732_R() {
+        return new Vec3Pool(300, 2000);
+    }
 
     default boolean isBlockSolidOnSide(int x, int y, int z, ForgeDirection side, boolean _default) {
         return this.isSideSolid(x, y, z, side, _default);

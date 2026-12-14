@@ -82,6 +82,10 @@ public abstract class MixinServerConfigurationManager implements IServerConfigur
     @Shadow
     public void removeOp(GameProfile profile) {}
 
+    /** func_152612_a */
+    @Shadow
+    public abstract EntityPlayerMP getPlayerByUsername(String username);
+
     @MappedName("isPlayerOpped")
     public boolean func_72353_e(String name) {
         if (this.commandsAllowedForAll) {
@@ -123,15 +127,7 @@ public abstract class MixinServerConfigurationManager implements IServerConfigur
 
     @MappedName("getPlayerForUsername")
     public EntityPlayerMP func_72361_f(String name) {
-        EntityPlayerMP entityplayermp;
-        Iterator<EntityPlayerMP> iterator = this.playerEntityList.iterator();
-        do {
-            if (!iterator.hasNext()) {
-                return null;
-            }
-            entityplayermp = iterator.next();
-        } while (!entityplayermp.getCommandSenderName().equalsIgnoreCase(name));
-        return entityplayermp;
+        return this.getPlayerByUsername(name);
     }
 
     @MappedName("isAllowedToLogin")
