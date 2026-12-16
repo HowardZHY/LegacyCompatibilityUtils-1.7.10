@@ -55,6 +55,11 @@ public class CompatLibLateMixin implements ILateMixinLoader {
         } else {
             CompatLib.LOGGER.info("iChunUtil was not found.");
         }
+        if (loadedMods.contains("Thaumcraft")) {
+            CompatLib.LOGGER.info("Found Thaumcraft. Preventing invalid ItemStack in Aspect");
+            mixins.add("tc4.MixinThaumcraftApi");
+            mixins.add("tc4.MixinThaumcraftApiLow");
+        }
         return mixins;
     }
 

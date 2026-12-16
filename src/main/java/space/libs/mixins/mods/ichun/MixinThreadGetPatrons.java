@@ -1,12 +1,12 @@
 package space.libs.mixins.mods.ichun;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.*;
 
+@SuppressWarnings("all")
 @Pseudo
 @Mixin(targets = "ichun.client.thread.ThreadGetPatrons", remap = false)
 public class MixinThreadGetPatrons {
+
     /**
      * @author HowardZHY
      * @reason Optimize

@@ -30,11 +30,11 @@ public abstract class MixinItemStack implements IItemStack {
     public abstract Item getItem();
 
     @ShadowConstructor
-    public void ItemStack(Item p_i1881_1_, int p_i1881_2_, int p_i1881_3_) {}
+    public void ItemStack(Item item, int size, int meta) {}
 
     @NewConstructor
-    public void ItemStack(int p_i1882_1_, int p_i1882_2_, int p_i1882_3_) {
-        this.ItemStack(Item.getItemById(p_i1882_1_), p_i1882_2_, p_i1882_3_);
+    public void ItemStack(int item, int size, int meta) {
+        this.ItemStack(Item.getItemById(item), size, meta);
     }
 
     @MappedName(value = "itemID", until = "1.6.4")

@@ -1,8 +1,6 @@
 package space.libs.mixins.mods.aoa;
 
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.*;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -11,6 +9,7 @@ import java.net.MalformedURLException;
 @Pseudo
 @Mixin(targets = "net.nevermine.assist.UpdateChecker", remap = false)
 public class MixinUpdateChecker {
+
     /**
      * @author HowardZHY
      * @reason Optimize

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(targets = "net.EternIsles.assist.armorEffects", remap = false)
 public abstract class MixinArmorEffects {
 
-    /** Fix Eternal Isles Crash */
+    /** @implNote Fix Eternal Isles Crash */
     @ModifyConstant(method = "<clinit>", constant = @Constant(stringValue = "ag"))
     private static String isImmuneToFire(String old) {
         return "ae";

@@ -89,6 +89,7 @@ dependencies {
     compileOnly("curse.maven:ichunutil-229060:2338149-deobf")
     modCompileOnly("curse.maven:advent-of-ascension-nevermine-311054:2973536")
     modCompileOnly("curse.maven:mob-dismemberment-229067:2232121")
+    modCompileOnly("curse.maven:thaumcraft-223628:2227552")
 }
 
 sourceSets {

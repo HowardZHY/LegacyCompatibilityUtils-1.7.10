@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(targets = "net.EternIsles.common.ClientProxy")
 public class MixinClientProxy {
 
-    /** Fix Eternal Isles & AoA2 Crash */
+    /** @implNote Fix Eternal Isles & AoA2 Crash */
     @ModifyConstant(method = "RenderInformation", constant = @Constant(stringValue = "Statue"), remap = false)
     public String TileEntityStatue(String old) {
         return "EIStatue";
