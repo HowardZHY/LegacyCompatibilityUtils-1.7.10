@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 @Mixin(targets = "net.nevermine.dimension.gardencia.ChunkProviderGardencia", remap = false)
 public abstract class MixinChunkProviderGardencia {
 
-    /** @implNote  Fix L'Borean Portal Structure WorldGen */
+    /** @implNote Fix L'Borean Portal Structure WorldGen */
     @Dynamic
     @ModifyConstant(method = "func_73153_a", constant = @Constant(intValue = 63))
     public int populate(int old) {
